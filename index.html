@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs Hub — Virtual Office</title>
+<meta name="description" content="A 3D virtual office: your team as people, departments and tasks in one place.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Jobs Hub</strong>
+        <small>Virtual Office</small>
+      </span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="App sections"></nav>
+    <div class="topbar-end">
+      <span class="save-chip" id="saveChip" title="Save state">Saved</span>
+      <button class="icon-btn" id="btnHelp" type="button" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="view" id="view-office" aria-label="Office">
+      <div class="stage">
+        <canvas id="scene"></canvas>
+        <div class="stage-top">
+          <div class="seg" role="group" aria-label="Camera">
+            <button type="button" data-cam="left" title="Rotate right">↻</button>
+            <button type="button" data-cam="reset" title="Reset view">⌂</button>
+            <button type="button" data-cam="right" title="Rotate left">↺</button>
+            <button type="button" data-cam="zoom-in" title="Zoom in">＋</button>
+            <button type="button" data-cam="zoom-out" title="Zoom out">－</button>
+          </div>
+        </div>
+        <div class="stage-hint" id="stageHint">Drag to orbit · click any person or department</div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="dot ok"></i> Available</span>
+          <span><i class="dot busy"></i> Busy</span>
+          <span><i class="dot away"></i> Out of office</span>
+        </div>
+      </div>
+      <div class="under-stage">
+        <div class="map-wrap">
+          <div class="section-head">
+            <h2>Office map</h2>
+            <span class="muted" id="mapSummary"></span>
+          </div>
+          <div class="map" id="map"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-board" aria-label="Tasks">
+      <div class="section-head">
+        <h2>Today</h2>
+        <button class="btn primary" id="btnNewTask" type="button">New task</button>
+      </div>
+      <div class="today" id="today"></div>
+      <div class="section-head spaced">
+        <h2>All tasks</h2>
+        <span class="muted" id="boardSummary"></span>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </section>
+
+    <section class="view hidden" id="view-team" aria-label="Team">
+      <div class="section-head">
+        <h2>Team</h2>
+        <button class="btn primary" id="btnNewMember" type="button">Add member</button>
+      </div>
+      <div class="cards" id="team"></div>
+    </section>
+
+    <section class="view hidden" id="view-leads" aria-label="Leads">
+      <div class="section-head">
+        <h2>Leads</h2>
+        <button class="btn primary" id="btnNewLead" type="button">New lead</button>
+      </div>
+      <div class="leads" id="leads"></div>
+    </section>
+
+    <section class="view hidden" id="view-settings" aria-label="Settings">
+      <div class="settings" id="settings"></div>
+    </section>
+
+  </main>
+
+  <aside class="panel hidden" id="panel" aria-live="polite"></aside>
+  <div class="scrim hidden" id="scrim"></div>
+  <div class="modal-wrap hidden" id="modalWrap" role="dialog" aria-modal="true"></div>
+
+  <div class="toast hidden" id="toast"></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
