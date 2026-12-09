@@ -506,7 +506,7 @@ textarea { resize: vertical; min-height: 72px; }
     * { animation: none !important; transition: none !important; }
 }
 
-/* ---- ضبط العناصر العلوية على الشاشات الضيقة ---- */
+/* ---- top controls on narrow screens ---- */
 .brand-text strong, .brand-text small { white-space: nowrap; }
 .tabs { overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }

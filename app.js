@@ -3,7 +3,7 @@ import { createOffice } from './scene.js';
 import * as THREE from './three.module.js';
 
 /* ============================================================
-   البيانات
+   Data
    ============================================================ */
 
 const STATUS = [
@@ -37,7 +37,7 @@ function fmtDate(v) {
     const d = new Date(v + 'T00:00:00');
     if (Number.isNaN(d.getTime())) return v;
     try {
-        return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' }).format(d);
+        return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(d);
     } catch {
         return v;
     }
